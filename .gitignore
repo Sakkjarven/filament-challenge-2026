@@ -1,0 +1,44 @@
+# Данные и результаты запусков не коммитим в Git
+data/*
+!data/README.md
+outputs/
+runs/
+work/
+checkpoints/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Jupyter / IDE / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Секреты и локальные настройки
+.env
+.env.*
+!.env.example
+
+# Временные файлы
+*.tmp
+*.bak
+~$*
+
+# Примечание по весам:
+# weights/ намеренно не игнорируется целиком — если итоговые веса небольшие,
+# их можно положить в weights/ и указать в submission.json. Крупные веса
+# размещайте во внешнем хранилище (см. ARTIFACTS.md) и не коммитьте
+# промежуточные контрольные точки (checkpoints/).

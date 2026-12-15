@@ -1,0 +1,22 @@
+{
+  "team_name": "<название>",
+  "members": [
+    {
+      "full_name": "<ФИО>",
+      "group": "<группа>",
+      "responsible_for_submission": true,
+      "contribution": "<вклад>"
+    }
+  ],
+  "tracks": [
+    "<A/B/C/D/FREE>"
+  ],
+  "method": "<метод>",
+  "report_path": "report.md",
+  "run_instructions": "RUN.md",
+  "entrypoint": "<путь к точке входа>",
+  "repository": null,
+  "commit": null,
+  "artifacts": [],
+  "examples": "<пути или раздел отчёта>"
+}
