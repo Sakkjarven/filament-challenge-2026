@@ -15,8 +15,8 @@
   "report_path": "report.md",
   "run_instructions": "RUN.md",
   "entrypoint": "src/predict.py",
-  "repository": null,
-  "commit": "91bf8dc",
+  "repository": "https://github.com/Sakkjarven/filament-challenge-2026",
+  "commit": "2e51204",
   "artifacts": [],
   "examples": "examples/ (overlay/error/probability PNG); docs/experiments/figures/ (Dice по ячейкам и режимам, худшие кадры); docs/experiments/results/ (таблицы метрик); outputs/metrics/summary.md"
 }
