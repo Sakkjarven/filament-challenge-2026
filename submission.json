@@ -16,7 +16,7 @@
   "run_instructions": "RUN.md",
   "entrypoint": "src/predict.py",
   "repository": null,
-  "commit": null,
+  "commit": "aa8c506e559aa346e009ecd53181134aa5e8effa",
   "artifacts": [],
   "examples": "examples/ (overlay/error/probability PNG); docs/experiments/figures/ (Dice по ячейкам и режимам, худшие кадры); outputs/metrics/summary.md"
 }
