@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filament Inspector — просмотр сегментации филаментов</title>
+  <meta name="description" content="Локальный веб-интерфейс для просмотра результатов сегментации филаментов и метрик (Filament Challenge 2026, трек A).">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1420'/%3E%3Cpath d='M5 22 C10 8, 16 26, 27 10' fill='none' stroke='%2339d353' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M7 25 C12 12, 18 29, 27 15' fill='none' stroke='%23ff9124' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="34" height="34" role="img" aria-label="Filament Inspector">
+            <rect width="32" height="32" rx="8" fill="#0d1420"/>
+            <path d="M5 22 C10 8, 16 26, 27 10" fill="none" stroke="#39d353" stroke-width="3" stroke-linecap="round"/>
+            <path d="M7 25 C12 12, 18 29, 27 15" fill="none" stroke="#ff9124" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Filament Inspector</h1>
+          <p class="brand-sub">Просмотр сегментации филаментов · Filament Challenge 2026</p>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Разделы">
+        <button class="tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-viewer" id="tab-viewer" data-tab="viewer">Просмотр</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-metrics" id="tab-metrics" data-tab="metrics">Метрики</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- ============================ ПРОСМОТР ============================ -->
+    <section id="panel-viewer" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-viewer">
+      <div class="workspace">
+        <aside class="sidebar card" aria-label="Параметры просмотра">
+          <div class="control-group">
+            <div class="control-label">Выборка</div>
+            <div class="segmented" id="split-buttons" role="group" aria-label="Выборка"></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <span class="control-label" id="seq-label">Последовательность</span>
+              <button class="link-btn" id="seq-refresh" type="button" title="Обновить список последовательностей">↻ Обновить</button>
+            </div>
+            <div class="seq-list" id="seq-list" role="listbox" aria-labelledby="seq-label"></div>
+            <div class="hint-list" id="seq-messages" aria-live="polite"></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="frame-slider">Кадр</label>
+              <span class="frame-readout" id="frame-readout">— / —</span>
+            </div>
+            <div class="frame-controls">
+              <button class="btn icon-btn" id="frame-prev" type="button" aria-label="Предыдущий кадр" title="Предыдущий кадр (←)" disabled>◀</button>
+              <input type="range" id="frame-slider" min="0" max="29" step="1" value="0" aria-label="Номер кадра" disabled>
+              <button class="btn icon-btn" id="frame-next" type="button" aria-label="Следующий кадр" title="Следующий кадр (→)" disabled>▶</button>
+            </div>
+            <p class="hint">Горячие клавиши: <kbd>←</kbd> <kbd>→</kbd> — переключение кадров.</p>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">Режим просмотра</div>
+            <div class="view-list" id="view-buttons" role="radiogroup" aria-label="Режим просмотра">
+              <button class="view-btn" type="button" role="radio" aria-checked="false" data-view="original">
+                <span class="view-swatch sw-orig" aria-hidden="true"></span>
+                <span class="view-text"><span class="view-name">Оригинал</span><span class="view-sub">исходный кадр</span></span>
+              </button>
+              <button class="view-btn" type="button" role="radio" aria-checked="false" data-view="gt">
+                <span class="view-swatch sw-gt" aria-hidden="true"></span>
+                <span class="view-text"><span class="view-name">Эталон (GT)</span><span class="view-sub">бинарная маска разметки</span></span>
+              </button>
+              <button class="view-btn" type="button" role="radio" aria-checked="false" data-view="pred">
+                <span class="view-swatch sw-pred" aria-hidden="true"></span>
+                <span class="view-text"><span class="view-name">Предсказание</span><span class="view-sub">бинарная маска модели</span></span>
+              </button>
+              <button class="view-btn" type="button" role="radio" aria-checked="false" data-view="overlay">
+                <span class="view-swatch sw-overlay" aria-hidden="true"></span>
+                <span class="view-text"><span class="view-name">Наложение</span><span class="view-sub">контуры GT и предсказания</span></span>
+              </button>
+              <button class="view-btn" type="button" role="radio" aria-checked="false" data-view="error">
+                <span class="view-swatch sw-error" aria-hidden="true"></span>
+                <span class="view-text"><span class="view-name">Ошибки</span><span class="view-sub">TP · FP · FN</span></span>
+              </button>
+              <button class="view-btn" type="button" role="radio" aria-checked="false" data-view="prob">
+                <span class="view-swatch sw-prob" aria-hidden="true"></span>
+                <span class="view-text"><span class="view-name">Вероятность</span><span class="view-sub">карта вероятностей</span></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <span class="control-label">Контраст и гамма</span>
+              <button class="link-btn" id="reset-contrast" type="button" title="Вернуть значения по умолчанию">Сбросить</button>
+            </div>
+            <div class="slider-block">
+              <div class="slider-row"><label for="contrast-lo">Нижний перцентиль</label><output id="contrast-lo-out" for="contrast-lo">1%</output></div>
+              <input type="range" id="contrast-lo" min="0" max="10" step="0.5" value="1">
+            </div>
+            <div class="slider-block">
+              <div class="slider-row"><label for="contrast-hi">Верхний перцентиль</label><output id="contrast-hi-out" for="contrast-hi">99%</output></div>
+              <input type="range" id="contrast-hi" min="90" max="100" step="0.5" value="99">
+            </div>
+            <div class="slider-block">
+              <div class="slider-row"><label for="gamma">Гамма</label><output id="gamma-out" for="gamma">1.00</output></div>
+              <input type="range" id="gamma" min="0.5" max="2.5" step="0.05" value="1">
+            </div>
+            <p class="hint">Растяжение яркости по перцентилям и гамма применяются к режимам «Оригинал» и «Наложение».</p>
+          </div>
+        </aside>
+
+        <section class="viewer-main" aria-label="Область просмотра">
+          <div class="viewer-head card">
+            <div class="viewer-title">
+              <div class="eyebrow" id="title-eyebrow">Выборка val</div>
+              <h2 id="title-seq">—</h2>
+              <div class="chips" id="meta-chips"></div>
+            </div>
+            <a class="btn ghost" id="download-link" href="#" download hidden>Скачать PNG</a>
+          </div>
+
+          <div class="stage-card card">
+            <div class="stage" id="stage">
+              <img id="frame-image" alt="" hidden>
+              <div class="stage-placeholder" id="stage-placeholder">Загрузка…</div>
+              <div class="stage-loading" id="stage-loading" hidden>
+                <div class="spinner" aria-hidden="true"></div>
+                <span>Рендеринг кадра…</span>
+              </div>
+              <div class="stage-error" id="stage-error" hidden role="alert">
+                <div class="stage-error-icon" aria-hidden="true">!</div>
+                <p id="stage-error-text"></p>
+              </div>
+            </div>
+            <div class="stage-footer">
+              <div class="legend" id="legend" aria-live="polite"></div>
+              <div class="stage-caption" id="stage-caption"></div>
+            </div>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="metric-cards" id="metric-cards">
+              <div class="metric-card" data-metric="dice">
+                <div class="metric-name">Dice</div>
+                <div class="metric-value" id="metric-dice">—</div>
+              </div>
+              <div class="metric-card" data-metric="iou">
+                <div class="metric-name">IoU</div>
+                <div class="metric-value" id="metric-iou">—</div>
+              </div>
+              <div class="metric-card" data-metric="precision">
+                <div class="metric-name">Precision</div>
+                <div class="metric-value" id="metric-precision">—</div>
+              </div>
+              <div class="metric-card" data-metric="recall">
+                <div class="metric-name">Recall</div>
+                <div class="metric-value" id="metric-recall">—</div>
+              </div>
+            </div>
+            <p class="hint" id="metrics-hint" hidden></p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============================ МЕТРИКИ ============================ -->
+    <section id="panel-metrics" class="tab-panel" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+      <div id="metrics-root" class="metrics-root">
+        <div class="card empty-state">
+          <div class="spinner" aria-hidden="true"></div>
+          <h2>Загрузка метрик…</h2>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Filament Inspector · локальный просмотр результатов сегментации (трек A)</span>
+    <span>Данные: <code>data/</code> · предсказания: <code>outputs/predictions/</code> · метрики: <code>outputs/metrics/per_sequence.csv</code></span>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>

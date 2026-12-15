@@ -1,22 +1,22 @@
 {
-  "team_name": "<название>",
+  "team_name": "Filament Challenge 2026 — Track A (segmentation)",
   "members": [
     {
       "full_name": "<ФИО>",
       "group": "<группа>",
       "responsible_for_submission": true,
-      "contribution": "<вклад>"
+      "contribution": "Постановка задачи, анализ данных, выбор метода, эксперименты, отчёт; проверка кода и результатов."
     }
   ],
   "tracks": [
-    "<A/B/C/D/FREE>"
+    "A"
   ],
-  "method": "<метод>",
+  "method": "Пиксельный MLP-классификатор (StandardScaler + MLP 64×32) на 20 многошкальных признаках (фон, DoG/LoG, локальное СКО, градиент, признаки Гессиана); обучение на 54 train-последовательностях, подбор порога и постобработки на val; классический ridge-фильтр (Frangi + sigma-порог) как baseline.",
   "report_path": "report.md",
   "run_instructions": "RUN.md",
-  "entrypoint": "<путь к точке входа>",
+  "entrypoint": "src/predict.py",
   "repository": null,
   "commit": null,
   "artifacts": [],
-  "examples": "<пути или раздел отчёта>"
+  "examples": "examples/ (overlay/error/probability PNG); docs/experiments/figures/ (Dice по ячейкам и режимам, худшие кадры); outputs/metrics/summary.md"
 }

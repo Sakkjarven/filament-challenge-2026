@@ -1,0 +1,588 @@
+{
+  "seed": 20261215,
+  "strategy": "stratified by cell_density x cell_snr (6/1/1 per cell); speed/camera balanced",
+  "train": [
+    "S0001",
+    "S0002",
+    "S0003",
+    "S0004",
+    "S0005",
+    "S0008",
+    "S0010",
+    "S0011",
+    "S0013",
+    "S0014",
+    "S0015",
+    "S0016",
+    "S0017",
+    "S0018",
+    "S0021",
+    "S0022",
+    "S0023",
+    "S0024",
+    "S0025",
+    "S0028",
+    "S0029",
+    "S0030",
+    "S0031",
+    "S0032",
+    "S0033",
+    "S0034",
+    "S0035",
+    "S0037",
+    "S0038",
+    "S0040",
+    "S0041",
+    "S0043",
+    "S0045",
+    "S0046",
+    "S0047",
+    "S0048",
+    "S0049",
+    "S0050",
+    "S0051",
+    "S0052",
+    "S0053",
+    "S0055",
+    "S0057",
+    "S0059",
+    "S0060",
+    "S0062",
+    "S0063",
+    "S0064",
+    "S0066",
+    "S0067",
+    "S0068",
+    "S0069",
+    "S0070",
+    "S0071"
+  ],
+  "val": [
+    "S0007",
+    "S0012",
+    "S0019",
+    "S0027",
+    "S0036",
+    "S0044",
+    "S0056",
+    "S0058",
+    "S0072"
+  ],
+  "test": [
+    "S0006",
+    "S0009",
+    "S0020",
+    "S0026",
+    "S0039",
+    "S0042",
+    "S0054",
+    "S0061",
+    "S0065"
+  ],
+  "meta": {
+    "S0001": {
+      "cell_density": 20,
+      "cell_snr": 6,
+      "camera_regime": "2017",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0002": {
+      "cell_density": 20,
+      "cell_snr": 6,
+      "camera_regime": "2017",
+      "speed_regime": "fast",
+      "split": "train"
+    },
+    "S0003": {
+      "cell_density": 20,
+      "cell_snr": 6,
+      "camera_regime": "2017",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0004": {
+      "cell_density": 20,
+      "cell_snr": 6,
+      "camera_regime": "2021",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0005": {
+      "cell_density": 20,
+      "cell_snr": 6,
+      "camera_regime": "2021",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0006": {
+      "cell_density": 20,
+      "cell_snr": 6,
+      "camera_regime": "2020",
+      "speed_regime": "slow",
+      "split": "test"
+    },
+    "S0007": {
+      "cell_density": 20,
+      "cell_snr": 6,
+      "camera_regime": "2020",
+      "speed_regime": "slow",
+      "split": "val"
+    },
+    "S0008": {
+      "cell_density": 20,
+      "cell_snr": 6,
+      "camera_regime": "2017",
+      "speed_regime": "fast",
+      "split": "train"
+    },
+    "S0009": {
+      "cell_density": 20,
+      "cell_snr": 12,
+      "camera_regime": "2023",
+      "speed_regime": "fast",
+      "split": "test"
+    },
+    "S0010": {
+      "cell_density": 20,
+      "cell_snr": 12,
+      "camera_regime": "2023",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0011": {
+      "cell_density": 20,
+      "cell_snr": 12,
+      "camera_regime": "2024",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0012": {
+      "cell_density": 20,
+      "cell_snr": 12,
+      "camera_regime": "2021",
+      "speed_regime": "fast",
+      "split": "val"
+    },
+    "S0013": {
+      "cell_density": 20,
+      "cell_snr": 12,
+      "camera_regime": "2021",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0014": {
+      "cell_density": 20,
+      "cell_snr": 12,
+      "camera_regime": "2021",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0015": {
+      "cell_density": 20,
+      "cell_snr": 12,
+      "camera_regime": "2023",
+      "speed_regime": "fast",
+      "split": "train"
+    },
+    "S0016": {
+      "cell_density": 20,
+      "cell_snr": 12,
+      "camera_regime": "2023",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0017": {
+      "cell_density": 20,
+      "cell_snr": 20,
+      "camera_regime": "2024",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0018": {
+      "cell_density": 20,
+      "cell_snr": 20,
+      "camera_regime": "2017",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0019": {
+      "cell_density": 20,
+      "cell_snr": 20,
+      "camera_regime": "2017",
+      "speed_regime": "slow",
+      "split": "val"
+    },
+    "S0020": {
+      "cell_density": 20,
+      "cell_snr": 20,
+      "camera_regime": "2017",
+      "speed_regime": "slow",
+      "split": "test"
+    },
+    "S0021": {
+      "cell_density": 20,
+      "cell_snr": 20,
+      "camera_regime": "2023",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0022": {
+      "cell_density": 20,
+      "cell_snr": 20,
+      "camera_regime": "2017",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0023": {
+      "cell_density": 20,
+      "cell_snr": 20,
+      "camera_regime": "2017",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0024": {
+      "cell_density": 20,
+      "cell_snr": 20,
+      "camera_regime": "2017",
+      "speed_regime": "fast",
+      "split": "train"
+    },
+    "S0025": {
+      "cell_density": 40,
+      "cell_snr": 6,
+      "camera_regime": "2017",
+      "speed_regime": "fast",
+      "split": "train"
+    },
+    "S0026": {
+      "cell_density": 40,
+      "cell_snr": 6,
+      "camera_regime": "2017",
+      "speed_regime": "slow",
+      "split": "test"
+    },
+    "S0027": {
+      "cell_density": 40,
+      "cell_snr": 6,
+      "camera_regime": "2020",
+      "speed_regime": "slow",
+      "split": "val"
+    },
+    "S0028": {
+      "cell_density": 40,
+      "cell_snr": 6,
+      "camera_regime": "2020",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0029": {
+      "cell_density": 40,
+      "cell_snr": 6,
+      "camera_regime": "2017",
+      "speed_regime": "fast",
+      "split": "train"
+    },
+    "S0030": {
+      "cell_density": 40,
+      "cell_snr": 6,
+      "camera_regime": "2020",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0031": {
+      "cell_density": 40,
+      "cell_snr": 6,
+      "camera_regime": "2017",
+      "speed_regime": "fast",
+      "split": "train"
+    },
+    "S0032": {
+      "cell_density": 40,
+      "cell_snr": 6,
+      "camera_regime": "2020",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0033": {
+      "cell_density": 40,
+      "cell_snr": 12,
+      "camera_regime": "2020",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0034": {
+      "cell_density": 40,
+      "cell_snr": 12,
+      "camera_regime": "2017",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0035": {
+      "cell_density": 40,
+      "cell_snr": 12,
+      "camera_regime": "2021",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0036": {
+      "cell_density": 40,
+      "cell_snr": 12,
+      "camera_regime": "2017",
+      "speed_regime": "slow",
+      "split": "val"
+    },
+    "S0037": {
+      "cell_density": 40,
+      "cell_snr": 12,
+      "camera_regime": "2020",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0038": {
+      "cell_density": 40,
+      "cell_snr": 12,
+      "camera_regime": "2023",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0039": {
+      "cell_density": 40,
+      "cell_snr": 12,
+      "camera_regime": "2017",
+      "speed_regime": "slow",
+      "split": "test"
+    },
+    "S0040": {
+      "cell_density": 40,
+      "cell_snr": 12,
+      "camera_regime": "2023",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0041": {
+      "cell_density": 40,
+      "cell_snr": 20,
+      "camera_regime": "2023",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0042": {
+      "cell_density": 40,
+      "cell_snr": 20,
+      "camera_regime": "2017",
+      "speed_regime": "slow",
+      "split": "test"
+    },
+    "S0043": {
+      "cell_density": 40,
+      "cell_snr": 20,
+      "camera_regime": "2017",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0044": {
+      "cell_density": 40,
+      "cell_snr": 20,
+      "camera_regime": "2024",
+      "speed_regime": "slow",
+      "split": "val"
+    },
+    "S0045": {
+      "cell_density": 40,
+      "cell_snr": 20,
+      "camera_regime": "2017",
+      "speed_regime": "fast",
+      "split": "train"
+    },
+    "S0046": {
+      "cell_density": 40,
+      "cell_snr": 20,
+      "camera_regime": "2023",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0047": {
+      "cell_density": 40,
+      "cell_snr": 20,
+      "camera_regime": "2017",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0048": {
+      "cell_density": 40,
+      "cell_snr": 20,
+      "camera_regime": "2024",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0049": {
+      "cell_density": 60,
+      "cell_snr": 6,
+      "camera_regime": "2017",
+      "speed_regime": "fast",
+      "split": "train"
+    },
+    "S0050": {
+      "cell_density": 60,
+      "cell_snr": 6,
+      "camera_regime": "2020",
+      "speed_regime": "fast",
+      "split": "train"
+    },
+    "S0051": {
+      "cell_density": 60,
+      "cell_snr": 6,
+      "camera_regime": "2024",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0052": {
+      "cell_density": 60,
+      "cell_snr": 6,
+      "camera_regime": "2017",
+      "speed_regime": "fast",
+      "split": "train"
+    },
+    "S0053": {
+      "cell_density": 60,
+      "cell_snr": 6,
+      "camera_regime": "2017",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0054": {
+      "cell_density": 60,
+      "cell_snr": 6,
+      "camera_regime": "2024",
+      "speed_regime": "slow",
+      "split": "test"
+    },
+    "S0055": {
+      "cell_density": 60,
+      "cell_snr": 6,
+      "camera_regime": "2017",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0056": {
+      "cell_density": 60,
+      "cell_snr": 6,
+      "camera_regime": "2023",
+      "speed_regime": "slow",
+      "split": "val"
+    },
+    "S0057": {
+      "cell_density": 60,
+      "cell_snr": 12,
+      "camera_regime": "2017",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0058": {
+      "cell_density": 60,
+      "cell_snr": 12,
+      "camera_regime": "2017",
+      "speed_regime": "slow",
+      "split": "val"
+    },
+    "S0059": {
+      "cell_density": 60,
+      "cell_snr": 12,
+      "camera_regime": "2024",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0060": {
+      "cell_density": 60,
+      "cell_snr": 12,
+      "camera_regime": "2024",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0061": {
+      "cell_density": 60,
+      "cell_snr": 12,
+      "camera_regime": "2021",
+      "speed_regime": "fast",
+      "split": "test"
+    },
+    "S0062": {
+      "cell_density": 60,
+      "cell_snr": 12,
+      "camera_regime": "2024",
+      "speed_regime": "fast",
+      "split": "train"
+    },
+    "S0063": {
+      "cell_density": 60,
+      "cell_snr": 12,
+      "camera_regime": "2020",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0064": {
+      "cell_density": 60,
+      "cell_snr": 12,
+      "camera_regime": "2023",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0065": {
+      "cell_density": 60,
+      "cell_snr": 20,
+      "camera_regime": "2020",
+      "speed_regime": "slow",
+      "split": "test"
+    },
+    "S0066": {
+      "cell_density": 60,
+      "cell_snr": 20,
+      "camera_regime": "2021",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0067": {
+      "cell_density": 60,
+      "cell_snr": 20,
+      "camera_regime": "2017",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0068": {
+      "cell_density": 60,
+      "cell_snr": 20,
+      "camera_regime": "2020",
+      "speed_regime": "fast",
+      "split": "train"
+    },
+    "S0069": {
+      "cell_density": 60,
+      "cell_snr": 20,
+      "camera_regime": "2024",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0070": {
+      "cell_density": 60,
+      "cell_snr": 20,
+      "camera_regime": "2024",
+      "speed_regime": "fast",
+      "split": "train"
+    },
+    "S0071": {
+      "cell_density": 60,
+      "cell_snr": 20,
+      "camera_regime": "2017",
+      "speed_regime": "slow",
+      "split": "train"
+    },
+    "S0072": {
+      "cell_density": 60,
+      "cell_snr": 20,
+      "camera_regime": "2017",
+      "speed_regime": "fast",
+      "split": "val"
+    }
+  }
+}

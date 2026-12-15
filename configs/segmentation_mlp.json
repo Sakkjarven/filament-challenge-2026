@@ -1,0 +1,60 @@
+{
+  "model_type": "mlp",
+  "features": {
+    "background_sigma_medium": 16.0,
+    "background_sigma_large": 32.0,
+    "smooth_sigmas": [
+      1.0,
+      2.0
+    ],
+    "dog_pairs": [
+      [
+        1.0,
+        3.0
+      ],
+      [
+        2.0,
+        5.0
+      ]
+    ],
+    "log_sigma": 2.0,
+    "hessian_sigmas": [
+      1.0,
+      1.5,
+      2.0,
+      3.0
+    ],
+    "local_std_sigma": 2.0,
+    "grad_sigma": 1.0,
+    "eps": 0.001
+  },
+  "model": {
+    "hidden_layers": [
+      64,
+      32
+    ],
+    "alpha": 0.0001,
+    "batch_size": 1024,
+    "learning_rate_init": 0.001,
+    "max_iter": 120,
+    "early_stopping": true,
+    "validation_fraction": 0.1,
+    "n_iter_no_change": 10,
+    "random_state": 42,
+    "verbose": false
+  },
+  "sampling": {
+    "frames_per_sequence": 10,
+    "pos_per_frame": 120,
+    "neg_per_frame": 240,
+    "hard_neg_fraction": 0.5,
+    "ring_radius": 4
+  },
+  "postprocess": {
+    "threshold": 0.65,
+    "min_size": 50,
+    "closing_radius": 0,
+    "fill_holes": false,
+    "fill_hole_area": 64
+  }
+}

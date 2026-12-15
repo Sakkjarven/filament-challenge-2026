@@ -1,2 +1,20 @@
-# Укажите фактически использованные зависимости и версии.
-# Если используется другой менеджер, приложите его файл конфигурации.
+# Python 3.13, Windows/Linux
+# Core data / image processing
+numpy>=2.0,<3
+scipy>=1.14
+scikit-image>=0.26          # нужен max_size в remove_small_objects / remove_small_holes
+scikit-learn>=1.5
+pandas>=2.0
+tifffile>=2024.1
+joblib>=1.4
+
+# Web UI and images
+Flask>=3.0
+Pillow>=10.0
+
+# Data download and figures
+requests>=2.31
+matplotlib>=3.8
+
+# Tests (development)
+pytest>=8.0
