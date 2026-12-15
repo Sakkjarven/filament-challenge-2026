@@ -168,7 +168,10 @@ python src/make_figures.py
 - Конфиги: `configs/segmentation_mlp.json`, `configs/segmentation.json`,
   `configs/split.json`, `configs/classical_best.json`.
 - Предсказания: `outputs/predictions/` (ML), `outputs/predictions_baseline/`
-  (classical).
-- Метрики: `outputs/metrics/` (ML), `outputs/metrics_baseline/`.
+  (classical); компактные копии таблиц — `docs/experiments/results/`.
+- Метрики: `outputs/metrics/` (ML), `outputs/metrics_baseline/`;
+  `docs/experiments/results/per_sequence_mlp.csv`,
+  `per_sequence_classical.csv`, `summary_mlp.md`, `summary_classical.md`,
+  `per_frame_mlp.csv`, `tune_val.json`.
 - Примеры: `examples/`; рисунки: `docs/experiments/figures/`.
 - Визуальный интерфейс: `python src/app.py` → http://127.0.0.1:5000.

@@ -16,6 +16,7 @@
 | [`experiments/eda.md`](experiments/eda.md) | EDA: формы, foreground, режимы, примеры, ограничения. |
 | [`experiments/methodology.md`](experiments/methodology.md) | Зафиксированная методика экспериментов и проверки гипотез. |
 | [`experiments/experiment_log.md`](experiments/experiment_log.md) | Журнал экспериментов и фактические результаты MLP/classical. |
+| [`experiments/results/`](experiments/results/) | Компактные таблицы метрик (per-sequence, per-frame), summary и tune_val.json. |
 | [`ui.md`](ui.md) | Инструкция к локальному интерфейсу «Filament Inspector». |
 | [`sources/README.md`](sources/README.md) | Происхождение первичных материалов: ссылки, DOI, дата выгрузки, состав файлов. |
 | [`../data/README.md`](../data/README.md) | Практическая инструкция по скачиванию, проверке и размещению данных. |

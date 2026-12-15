@@ -43,5 +43,6 @@ python src/app.py --port 5000
 - `outputs/metrics/per_sequence.csv` — метрики по последовательностям;
 - `outputs/metrics/summary.md` — сводка MLP;
 - `outputs/metrics_baseline/summary.md` — сводка классического baseline;
+- `docs/experiments/results/` — компактные копии таблиц метрик и `tune_val.json`;
 - `docs/experiments/figures/` — графики Dice по ячейкам/режимам и худшие
   кадры.
