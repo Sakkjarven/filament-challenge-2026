@@ -3,7 +3,7 @@
 numpy>=2.0,<3
 scipy>=1.14
 scikit-image>=0.26          # нужен max_size в remove_small_objects / remove_small_holes
-scikit-learn>=1.5
+scikit-learn==1.10.0  # версия сохранённого MLP
 pandas>=2.0
 tifffile>=2024.1
 joblib>=1.4
