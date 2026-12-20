@@ -2,10 +2,22 @@
   "team_name": "Filament Challenge 2026 — Track A (segmentation)",
   "members": [
     {
-      "full_name": "<ФИО>",
-      "group": "<группа>",
+      "full_name": "Шадрин Егор Олегович",
+      "group": "уточняется",
       "responsible_for_submission": true,
-      "contribution": "Постановка задачи, анализ данных, выбор метода, эксперименты, отчёт; проверка кода и результатов."
+      "contribution": "Исходная реализация сегментации, эксперименты и отчёт по истории репозитория."
+    },
+    {
+      "full_name": "Демкин Дмитрий Семёнович",
+      "group": "РИ-250921",
+      "responsible_for_submission": false,
+      "contribution": "Инициировал дополнительный анализ и разделение исследовательских задач. Тема защиты — сравнение методов и влияние площади компонент (§ 5.4, 5.5, 5.7)."
+    },
+    {
+      "full_name": "Морозова Александра Алексеевна",
+      "group": "РИ-250921",
+      "responsible_for_submission": false,
+      "contribution": "Тема защиты — устойчивость сегментации во времени и сравнение с перемешиванием кадров (§ 5.6, 5.8)."
     }
   ],
   "tracks": [
@@ -16,7 +28,7 @@
   "run_instructions": "RUN.md",
   "entrypoint": "src/predict.py",
   "repository": "https://github.com/Sakkjarven/filament-challenge-2026",
-  "commit": "2e51204",
+  "commit": "88b77f77d97768a9cd34101a5a4220049d2561f7",
   "artifacts": [],
-  "examples": "examples/ (overlay/error/probability PNG); docs/experiments/figures/ (Dice по ячейкам и режимам, худшие кадры); docs/experiments/results/ (таблицы метрик); outputs/metrics/summary.md"
+  "examples": "examples/, docs/experiments/figures/, docs/experiments/results/"
 }
