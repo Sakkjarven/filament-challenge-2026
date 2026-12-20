@@ -1,6 +1,6 @@
 # Сегментация филаментов (Track A) — Filament Challenge 2026
 
-**Команда:** Filament Challenge 2026 — Track A (segmentation)<br>
+**Команда:** VanyaIT<br>
 **Участники:** Шадрин Егор Олегович, Демкин Дмитрий Семёнович, Морозова Александра Алексеевна<br>
 **Трек:** A — Segmentation  
 **Репозиторий/код:** `src/`, `configs/`, `weights/`  
